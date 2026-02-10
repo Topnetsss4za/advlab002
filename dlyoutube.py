@@ -1,10 +1,22 @@
-name = str(input("Student Name : ")) #สร้างตัวแปร name เพื่อรับค่าชื่อนักเรียน
-age = int(input("Age : ")) #สร้างตัวแปร age เพื่อรับค่าอายุ
-score1 = int(input("ScoreMid : ")) #สร้างตัวแปร score1 เพื่อรับค่าคะแนนกลางภาค
-score2 = int(input("ScoreFinal : ")) #สร้างตัวแปร score2 เพื่อรับค่าคะแนนปลายภาค
-total = score1 + score2 #สร้างตัวแปร total เพื่อเก็บค่าผลรวมคะแนนกลางภาคและปลายภาค
-print("-------------------------------")
-print("Name : ",name) #แสดงผลชื่อนักเรียน
-print("Age : ",age)     #แสดงผลอายุ
-print("Score Total : ",total)  #แสดงผลรวมคะแนนกลางภาคและปลายภาค
-print("-------------------------------")
+import yt_dlp
+
+def download_youtube_video(url):
+    # กำหนดค่า Options สำหรับการดาวน์โหลด
+    ydl_opts = {
+        # 'best' จะเลือกไฟล์วิดีโอที่มีความละเอียดสูงสุดที่มีทั้งภาพและเสียง
+        'format': 'bestvideo+bestaudio/best',
+        # กำหนดชื่อไฟล์ output (ใช้ชื่อวิดีโอเป็นชื่อไฟล์)
+        'outtmpl': '%(title)s.%(ext)s',
+    }
+
+    try:
+        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+            print(f"กำลังเริ่มดาวน์โหลด: {url}")
+            ydl.download([url])
+            print("\nดาวน์โหลดเสร็จสมบูรณ์แล้ว!")
+    except Exception as e:
+        print(f"เกิดข้อผิดพลาด: {e}")
+
+if __name__ == "__main__":
+    video_url = input("วาง URL ของ YouTube ที่ต้องการดาวน์โหลด: ")
+    download_youtube_video(video_url)
